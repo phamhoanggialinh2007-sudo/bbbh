@@ -3,241 +3,474 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LuaU Obfuscator Pro</title>
+    <title>Luau Obfuscator</title>
     <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #e0e7ff, #c3dafe);
+        :root {
+            --primary-color: #4a6baf;
+            --secondary-color: #2c3e50;
+            --accent-color: #3498db;
+            --light-color: #ecf0f1;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+            --error-color: #e74c3c;
+        }
+        
+        * {
+            box-sizing: border-box;
             margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            min-height: 100vh;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
         .container {
-            max-width: 100%;
-            width: 700px;
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
         }
-        h1 {
-            font-size: 1.8em;
-            color: #1e3a8a;
+        
+        header {
             text-align: center;
+            margin-bottom: 30px;
+            padding: 20px 0;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 1.8rem;
             margin-bottom: 10px;
         }
-        p {
-            color: #475569;
-            text-align: center;
-            margin-bottom: 20px;
+        
+        .description {
+            font-size: 0.9rem;
+            opacity: 0.9;
         }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+        
+        input[type="number"], 
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        input[type="range"] {
+            width: 100%;
+        }
+        
+        .range-values {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
         textarea {
             width: 100%;
-            height: 180px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            padding: 12px;
-            font-family: 'Courier New', monospace;
-            font-size: 14px;
+            min-height: 200px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9rem;
             resize: vertical;
-            box-sizing: border-box;
         }
+        
         .button-group {
             display: flex;
-            flex-wrap: wrap;
             gap: 10px;
-            justify-content: center;
-            margin: 15px 0;
+            flex-wrap: wrap;
         }
-        button, label.upload-btn {
-            background: #3b82f6;
-            color: white;
-            padding: 10px 20px;
+        
+        button {
+            padding: 12px 20px;
             border: none;
-            border-radius: 8px;
+            border-radius: 4px;
             cursor: pointer;
-            font-size: 16px;
-            transition: background 0.2s;
-        }
-        label.upload-btn {
-            display: inline-block;
-            text-align: center;
-        }
-        button:hover, label.upload-btn:hover {
-            background: #2563eb;
-        }
-        button:disabled {
-            background: #93c5fd;
-            cursor: not-allowed;
-        }
-        #upload {
-            display: none;
-        }
-        .status {
-            text-align: center;
             font-weight: 600;
-            color: #1e40af;
-            margin-top: 15px;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 120px;
         }
-        .status.error {
-            color: #dc2626;
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
         }
-        .status.success {
-            color: #059669;
+        
+        .btn-primary:hover {
+            background-color: #3a559c;
         }
-        .spinner {
+        
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #1e2a38;
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+        
+        .result-area {
+            position: relative;
+        }
+        
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 5px 10px;
+            background-color: rgba(0, 0, 0, 0.1);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        
+        .alert {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
             display: none;
-            border: 4px solid #f3f3f3;
-            border-top: 4px solid #3b82f6;
-            border-radius: 50%;
-            width: 24px;
-            height: 24px;
-            animation: spin 1s linear infinite;
-            margin: 10px auto;
         }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--primary-color);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
         @keyframes spin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
         @media (max-width: 600px) {
-            .container {
-                padding: 15px;
-                width: 90%;
+            .button-group {
+                flex-direction: column;
             }
-            h1 {
-                font-size: 1.5em;
-            }
-            textarea {
-                height: 150px;
-                font-size: 12px;
-            }
-            button, label.upload-btn {
+            
+            button {
                 width: 100%;
-                padding: 12px;
-                font-size: 14px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
             }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>LuaU Obfuscator Pro</h1>
-        <p>Dán hoặc upload code LuaU. Mã hóa cực mạnh, đảm bảo cú pháp, tối ưu mobile.</p>
+        <header>
+            <h1>Luau Obfuscator</h1>
+            <p class="description">Công cụ mã hóa và làm rối mã Luau/Lua</p>
+        </header>
         
-        <form id="obfForm" enctype="multipart/form-data">
-            <label for="upload" class="upload-btn">Tải File TXT</label>
-            <input type="file" id="upload" name="file" accept=".txt">
-            <textarea id="inputCode" name="code" placeholder="Dán code LuaU vào đây..."></textarea>
-            <div class="button-group">
-                <button type="button" id="obfButton" onclick="obfuscateCode()">Mã Hóa</button>
-                <button type="button" onclick="downloadObf()">Tải Xuống</button>
-                <button type="button" class="copy-btn" onclick="copyOutput()">Sao Chép</button>
+        <div class="alert alert-success" id="successAlert"></div>
+        <div class="alert alert-error" id="errorAlert"></div>
+        
+        <div class="card">
+            <h2>Cài đặt mã hóa</h2>
+            <div class="form-group">
+                <label for="junkAmount">Số lượng mã rác:</label>
+                <input type="range" id="junkAmount" name="junkAmount" min="1" max="20" value="5">
+                <div class="range-values">
+                    <span>Ít</span>
+                    <span id="junkAmountValue">5</span>
+                    <span>Nhiều</span>
+                </div>
             </div>
-        </form>
-        <div class="spinner" id="spinner"></div>
-        <textarea id="outputCode" placeholder="Code mã hóa sẽ hiện ở đây..." readonly></textarea>
-        <div id="status" class="status"></div>
+            
+            <div class="form-group">
+                <label for="xorLayers">Số lớp mã hóa XOR:</label>
+                <input type="range" id="xorLayers" name="xorLayers" min="1" max="10" value="2">
+                <div class="range-values">
+                    <span>Ít</span>
+                    <span id="xorLayersValue">2</span>
+                    <span>Nhiều</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>Nhập mã Luau/Lua</h2>
+            <div class="form-group">
+                <textarea id="codeInput" placeholder="Dán mã Luau/Lua của bạn vào đây..."></textarea>
+            </div>
+            
+            <div class="button-group">
+                <button class="btn-primary" onclick="obfuscateCode()">Mã hóa mã</button>
+                <button class="btn-secondary" onclick="clearCode()">Xóa mã</button>
+                <label for="fileUpload" class="btn-secondary" style="text-align: center; cursor: pointer;">
+                    Tải lên file
+                    <input type="file" id="fileUpload" accept=".lua,.luau,.txt" style="display: none;" onchange="handleFileUpload(this.files)">
+                </label>
+            </div>
+        </div>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Đang xử lý mã...</p>
+        </div>
+        
+        <div class="card result-area">
+            <h2>Kết quả mã hóa</h2>
+            <div class="form-group">
+                <textarea id="codeOutput" readonly></textarea>
+                <button class="copy-btn" onclick="copyToClipboard()">Sao chép</button>
+            </div>
+            
+            <div class="button-group">
+                <button class="btn-success" onclick="downloadObfuscatedCode()">Tải xuống file</button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Luau Obfuscator &copy; 2023 - Công cụ mã hóa mã Luau/Lua mạnh mẽ</p>
+        </footer>
     </div>
 
     <script>
-        // Thay bằng URL backend thực tế sau khi deploy trên Render
-        const API_URL = 'https://severobfuscatorbylinh.onrender.com/api/obfuscate';
-
-        // Xử lý upload file
-        document.getElementById('upload').addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    document.getElementById('inputCode').value = ev.target.result;
-                    document.getElementById('status').textContent = 'Đã tải file!';
-                    document.getElementById('status').classList.remove('error', 'success');
-                };
-                reader.readAsText(file);
-            }
+        // Hiển thị giá trị của các thanh trượt
+        document.getElementById('junkAmount').addEventListener('input', function() {
+            document.getElementById('junkAmountValue').textContent = this.value;
         });
-
-        // Gửi code đến backend để mã hóa
-        async function obfuscateCode() {
-            const obfButton = document.getElementById('obfButton');
-            const spinner = document.getElementById('spinner');
-            const status = document.getElementById('status');
-            obfButton.disabled = true;
-            spinner.style.display = 'block';
-            status.textContent = 'Đang mã hóa...';
-            status.classList.remove('error', 'success');
-
-            const formData = new FormData(document.getElementById('obfForm'));
-            try {
-                const response = await fetch(API_URL, {
-                    method: 'POST',
-                    body: formData
-                });
-                const data = await response.json();
-                if (data.error) {
-                    status.textContent = data.error;
-                    status.classList.add('error');
-                    status.classList.remove('success');
-                } else {
-                    document.getElementById('outputCode').value = data.output;
-                    status.textContent = data.status;
-                    status.classList.add('success');
-                    status.classList.remove('error');
-                }
-            } catch (e) {
-                status.textContent = 'Lỗi: Không kết nối được server!';
-                status.classList.add('error');
-                status.classList.remove('success');
-            } finally {
-                obfButton.disabled = false;
-                spinner.style.display = 'none';
-            }
+        
+        document.getElementById('xorLayers').addEventListener('input', function() {
+            document.getElementById('xorLayersValue').textContent = this.value;
+        });
+        
+        // Hiển thị thông báo
+        function showAlert(message, type) {
+            const alert = document.getElementById(type + 'Alert');
+            alert.textContent = message;
+            alert.style.display = 'block';
+            
+            // Ẩn thông báo sau 5 giây
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 5000);
         }
-
-        // Tải code mã hóa
-        function downloadObf() {
-            const output = document.getElementById('outputCode').value;
-            const status = document.getElementById('status');
-            if (!output) {
-                status.textContent = 'Không có code để tải!';
-                status.classList.add('error');
-                status.classList.remove('success');
+        
+        // Xóa mã
+        function clearCode() {
+            document.getElementById('codeInput').value = '';
+            document.getElementById('codeOutput').value = '';
+        }
+        
+        // Sao chép mã vào clipboard
+        function copyToClipboard() {
+            const output = document.getElementById('codeOutput');
+            if (!output.value) {
+                showAlert('Không có mã để sao chép!', 'error');
                 return;
             }
-            const blob = new Blob([output], { type: 'text/plain' });
+            
+            output.select();
+            document.execCommand('copy');
+            showAlert('Đã sao chép mã vào clipboard!', 'success');
+        }
+        
+        // Xử lý tải lên file
+        function handleFileUpload(files) {
+            if (files.length === 0) return;
+            
+            const file = files[0];
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                document.getElementById('codeInput').value = e.target.result;
+            };
+            
+            reader.readAsText(file);
+        }
+        
+        // Mã hóa mã
+        function obfuscateCode() {
+            const code = document.getElementById('codeInput').value.trim();
+            if (!code) {
+                showAlert('Vui lòng nhập mã Luau/Lua để mã hóa!', 'error');
+                return;
+            }
+            
+            const junkAmount = document.getElementById('junkAmount').value;
+            const xorLayers = document.getElementById('xorLayers').value;
+            
+            // Hiển thị trạng thái loading
+            document.getElementById('loading').style.display = 'block';
+            
+            // Gửi request đến server
+            fetch('https://severobfuscatorbylinh.onrender.com/obfuscate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    code: code,
+                    junk_amount: parseInt(junkAmount),
+                    xor_layers: parseInt(xorLayers)
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('loading').style.display = 'none';
+                
+                if (data.status === 'success') {
+                    document.getElementById('codeOutput').value = data.obfuscated_code;
+                    showAlert('Mã hóa thành công!', 'success');
+                } else {
+                    showAlert('Lỗi: ' + data.error, 'error');
+                }
+            })
+            .catch(error => {
+                document.getElementById('loading').style.display = 'none';
+                showAlert('Lỗi kết nối đến server: ' + error, 'error');
+            });
+        }
+        
+        // Tải xuống file đã mã hóa
+        function downloadObfuscatedCode() {
+            const obfuscatedCode = document.getElementById('codeOutput').value;
+            if (!obfuscatedCode) {
+                showAlert('Không có mã để tải xuống!', 'error');
+                return;
+            }
+            
+            const blob = new Blob([obfuscatedCode], { type: 'text/plain' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'obfuscated_luau.txt';
+            a.download = 'obfuscated_code.lua';
+            document.body.appendChild(a);
             a.click();
+            document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            status.textContent = 'Đã tải code!';
-            status.classList.add('success');
-            status.classList.remove('error');
+            
+            showAlert('Đã tải xuống file thành công!', 'success');
         }
-
-        // Sao chép code
-        function copyOutput() {
-            const output = document.getElementById('outputCode').value;
-            const status = document.getElementById('status');
-            if (!output) {
-                status.textContent = 'Không có code để sao chép!';
-                status.classList.add('error');
-                status.classList.remove('success');
+        
+        // Tải lên file để mã hóa (phương thức thay thế)
+        function uploadFileForObfuscation() {
+            const fileInput = document.getElementById('fileUpload');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                showAlert('Vui lòng chọn một file!', 'error');
                 return;
             }
-            navigator.clipboard.writeText(output).then(() => {
-                status.textContent = 'Đã sao chép!';
-                status.classList.add('success');
-                status.classList.remove('error');
-            }).catch(() => {
-                status.textContent = 'Lỗi sao chép!';
-                status.classList.add('error');
-                status.classList.remove('success');
+            
+            const junkAmount = document.getElementById('junkAmount').value;
+            const xorLayers = document.getElementById('xorLayers').value;
+            
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('junk_amount', junkAmount);
+            formData.append('xor_layers', xorLayers);
+            
+            // Hiển thị trạng thái loading
+            document.getElementById('loading').style.display = 'block';
+            
+            // Gửi request đến server
+            fetch('https://severobfuscatorbylinh.onrender.com/obfuscate_file', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                if (response.ok) {
+                    return response.blob();
+                }
+                throw new Error('Lỗi khi mã hóa file');
+            })
+            .then(blob => {
+                document.getElementById('loading').style.display = 'none';
+                
+                // Tạo URL để tải xuống file
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'obfuscated_' + file.name;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                showAlert('Đã mã hóa và tải xuống file thành công!', 'success');
+            })
+            .catch(error => {
+                document.getElementById('loading').style.display = 'none';
+                showAlert('Lỗi: ' + error.message, 'error');
             });
         }
     </script>
 </body>
-          </html>
+    </html>
